@@ -27,7 +27,7 @@ export function selectOrgs(directory, topicId, county, limit = 3) {
   const records = slugs.map((s) => directory.orgs[s]).filter(Boolean);
   const c = resolveCounty(county);
   if (!c) return records.slice(0, limit);
-  const local = records.filter((o) => o.counties.includes(c));
-  const statewide = records.filter((o) => !o.counties.includes(c) && o.statewide);
+  const local = records.filter((o) => o.counties?.includes(c));
+  const statewide = records.filter((o) => !o.counties?.includes(c) && o.statewide);
   return [...local, ...statewide].slice(0, limit);
 }

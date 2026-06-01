@@ -19,6 +19,13 @@ describe("resolveCounty", () => {
     expect(resolveCounty("Dutchess County")).toBe("Dutchess");
     expect(resolveCounty("")).toBe("");
   });
+  it("maps all five boroughs and tolerates null/blank", () => {
+    expect(resolveCounty("Staten Island")).toBe("Richmond");
+    expect(resolveCounty("Bronx")).toBe("Bronx");
+    expect(resolveCounty("Queens")).toBe("Queens");
+    expect(resolveCounty(null)).toBe("");
+    expect(resolveCounty("   ")).toBe("");
+  });
 });
 
 describe("inferTopic", () => {
@@ -28,6 +35,9 @@ describe("inferTopic", () => {
   it("returns null when nothing maps", () => {
     expect(inferTopic([{ url: "https://x/none" }], dir)).toBeNull();
     expect(inferTopic([], dir)).toBeNull();
+  });
+  it("tolerates null results", () => {
+    expect(inferTopic(null, dir)).toBeNull();
   });
 });
 
@@ -48,5 +58,16 @@ describe("selectOrgs", () => {
   });
   it("accepts a numeric or string topic id", () => {
     expect(selectOrgs(dir, "9234", "", 1).map((o) => o.name)).toEqual(["A"]);
+  });
+  it("does not crash when an org record is missing its counties field", () => {
+    const d2 = {
+      issueUrlToTopicId: {},
+      orgsByTopicId: { "1": ["x", "y"] },
+      orgs: {
+        x: { name: "X", url: "u/x", phone: null, blurb: "", statewide: true }, // no counties
+        y: { name: "Y", url: "u/y", phone: null, blurb: "", counties: ["Kings"], statewide: false },
+      },
+    };
+    expect(selectOrgs(d2, 1, "Brooklyn").map((o) => o.name)).toEqual(["Y", "X"]);
   });
 });
