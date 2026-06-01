@@ -44,7 +44,7 @@ into a topic (the issues side), and that inferred topic drives the org filter.
 ```
 BUILD (one-time)                                QUERY (per request)
 scripts/extract-orgs.mjs                        /api/search (issues, AI Search)
-  find-legal-help dropdown   ─┐                   └─> top result -> issueKeyToTopicId -> topicId
+  find-legal-help dropdown   ─┐                   └─> top result -> issueUrlToTopicId -> topicId
   939 topic pages            ─┼─> orgs-directory   (returns results + inferredTopicId + topics[])
   449 org pages (JSON-LD +    │     .json
     Locations Served)        ─┘   (bundled into    /api/orgs?topic=<id>&county=<name>
@@ -58,7 +58,7 @@ client: two columns — issues (left) + organizations (right, with topic dropdow
 ```ts
 interface OrgsDirectory {
   topics: { id: number; name: string }[];            // for the dropdown
-  issueKeyToTopicId: Record<string, number>;          // "issues/housing/eviction.md" -> 9234
+  issueUrlToTopicId: Record<string, number>;          // "https://www.lawhelpny.org/issues/housing/eviction" -> 9234
   orgsByTopicId: Record<number, string[]>;            // topicId -> [orgSlug] (directory order)
   orgs: Record<string, {                              // orgSlug -> record
     name: string;
@@ -80,13 +80,13 @@ Served → counties/statewide, with borough handling and "State-wide" detection)
 
 CLI walks: the dropdown (topics), the 939 directory pages (orgsByTopicId,
 aggregating pagination), the 449 org pages (orgs), and the issue manifest
-(issueKeyToTopicId via title match). Emits `app/orgs-directory.json`. Reports
+(issueUrlToTopicId via title match). Emits `app/orgs-directory.json`. Reports
 counts + unmatched issue pages.
 
 ## Query-time
 
 - **`/api/search`** (existing, issues): retrieval unchanged. The Worker's
-  `apiSearch` then adds `inferredTopicId` (top result's key → `issueKeyToTopicId`,
+  `apiSearch` then adds `inferredTopicId` (top result's url → `issueUrlToTopicId`,
   via `inferTopic`) and `topics` (the dropdown list) from the bundled directory.
   `handleSearch` itself is unchanged.
 - **`/api/orgs`** (new): `{ topicId, county? }` → structured lookup:
