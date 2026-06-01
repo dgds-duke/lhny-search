@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lhny-search",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-05-01",
+  "assets": { "directory": "public" },
+  "ai_search": [
+    { "binding": "SEARCH", "instance_name": "lhny", "remote": true }
+  ]
+}
