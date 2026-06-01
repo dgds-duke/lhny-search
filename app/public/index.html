@@ -4,43 +4,158 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>LawHelpNY — Operator Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap"
+      rel="stylesheet"
+    />
     <style>
-      :root { --bg:#f6f7f9; --card:#fff; --ink:#1a2230; --muted:#5b6677; --accent:#1b5e9b; --line:#e4e8ee; }
+      :root {
+        --purple: #6b31ff;
+        --purple-dark: #5a27e0;
+        --purple-light: #8e79f6;
+        --ink: #160a30;
+        --lavender: #e8e8ff;
+        --bg: #f7f7fa;
+        --card: #ffffff;
+        --text: #333333;
+        --muted: #767273;
+        --line: #e6e6ef;
+        --radius: 6px;
+        --font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
       * { box-sizing: border-box; }
-      body { margin:0; font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
-      .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
-      h1 { font-size:20px; margin:0 0 4px; }
-      p.sub { margin:0 0 20px; color:var(--muted); }
-      form { display:flex; gap:8px; }
-      input { flex:1; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font-size:16px; }
-      button { padding:12px 18px; border:0; border-radius:10px; background:var(--accent); color:#fff; font-size:16px; cursor:pointer; }
-      button:disabled { opacity:.6; cursor:default; }
-      .status { margin:16px 2px; color:var(--muted); min-height:20px; }
-      .result { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:12px 0; }
-      .result a { color:var(--accent); font-weight:600; text-decoration:none; font-size:17px; }
-      .result a:hover { text-decoration:underline; }
-      .meta { display:flex; gap:10px; align-items:center; margin:4px 0 8px; color:var(--muted); font-size:13px; }
-      .tag { background:#eef3f9; color:var(--accent); padding:2px 8px; border-radius:999px; }
-      .snippet { margin:0; color:#33404f; }
+      html, body { margin: 0; }
+      body {
+        font-family: var(--font);
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--text);
+        background: var(--bg);
+      }
+
+      /* Header bar */
+      .appbar { background: var(--ink); border-bottom: 3px solid var(--purple); }
+      .appbar .inner {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .appbar .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--purple-light); }
+      .appbar .brand { color: #fff; font-weight: 500; font-size: 17px; letter-spacing: 0.2px; }
+
+      /* Layout */
+      .wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+      .hero {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: calc(var(--radius) * 1.5);
+        padding: 22px;
+        box-shadow: 0 1px 2px rgba(22, 10, 48, 0.04);
+      }
+      .hero h1 { margin: 0 0 4px; font-size: 22px; font-weight: 500; color: var(--ink); }
+      .hero p { margin: 0 0 16px; color: var(--muted); }
+      form { display: flex; gap: 8px; }
+      input {
+        flex: 1;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        font: inherit;
+        color: var(--text);
+      }
+      input:focus { outline: 2px solid var(--purple-light); outline-offset: 1px; border-color: var(--purple); }
+      button.primary {
+        padding: 12px 20px;
+        border: 0;
+        border-radius: var(--radius);
+        background: var(--purple);
+        color: #fff;
+        font: inherit;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      button.primary:hover { background: var(--purple-dark); }
+      button.primary:disabled { opacity: 0.6; cursor: default; }
+
+      .status { margin: 18px 2px 4px; color: var(--muted); min-height: 20px; }
+
+      /* Result cards */
+      .result {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: calc(var(--radius) * 1.5);
+        padding: 16px 18px;
+        margin: 12px 0;
+        box-shadow: 0 1px 2px rgba(22, 10, 48, 0.04);
+      }
+      .result a.title { color: var(--ink); font-weight: 500; font-size: 17px; text-decoration: none; }
+      .result a.title:hover { color: var(--purple); text-decoration: underline; }
+      .meta { display: flex; gap: 10px; align-items: center; margin: 6px 0 8px; }
+      .tag {
+        background: var(--lavender);
+        color: var(--purple);
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .score { color: var(--muted); font-size: 13px; }
+      .snippet { margin: 0 0 12px; color: #41414b; }
+
+      /* Feedback action row */
+      .actions { display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--line); padding-top: 10px; }
+      .act {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--muted);
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .act:hover { border-color: var(--purple-light); color: var(--ink); }
+      .act[aria-pressed="true"] { background: var(--lavender); border-color: var(--purple-light); color: var(--purple); }
+      .act.copy { margin-left: auto; }
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <h1>LawHelpNY — Operator Search</h1>
-      <p class="sub">Paste a caller's question to find the most relevant LawHelpNY topic pages.</p>
-      <form id="f">
-        <input id="q" name="q" placeholder="e.g. my landlord is trying to evict me" autocomplete="off" autofocus />
-        <button id="go" type="submit">Search</button>
-      </form>
+    <header class="appbar">
+      <div class="inner">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="brand">LawHelpNY — Operator Search</span>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <h1>Find relevant legal help</h1>
+        <p>Paste a caller's question to find the most relevant LawHelpNY topic pages.</p>
+        <form id="f">
+          <input id="q" name="q" placeholder="e.g. my landlord is trying to evict me" autocomplete="off" autofocus />
+          <button id="go" class="primary" type="submit">Search</button>
+        </form>
+      </section>
       <div class="status" id="status"></div>
       <div id="results"></div>
-    </div>
+    </main>
+
     <script>
       const f = document.getElementById("f");
       const q = document.getElementById("q");
       const go = document.getElementById("go");
       const statusEl = document.getElementById("status");
       const results = document.getElementById("results");
+
+      let current = [];
 
       f.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -66,24 +181,72 @@
       });
 
       function render(items) {
+        current = items;
         if (!items.length) {
           statusEl.textContent = "No matching pages found.";
+          results.innerHTML = "";
           return;
         }
         statusEl.textContent = `Top ${items.length} result${items.length > 1 ? "s" : ""}:`;
         results.innerHTML = items
           .map(
-            (r) => `
-            <div class="result">
-              <a href="${safeHref(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.title)}</a>
+            (r, i) => `
+            <div class="result" data-idx="${i}">
+              <a class="title" href="${safeHref(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.title)}</a>
               <div class="meta">
                 ${r.topic ? `<span class="tag">${escapeHtml(r.topic)}</span>` : ""}
-                <span>relevance ${r.score.toFixed(3)}</span>
+                <span class="score">relevance ${Number(r.score).toFixed(3)}</span>
               </div>
               <p class="snippet">${escapeHtml(r.snippet)}</p>
+              <div class="actions">
+                <button class="act" data-act="up" aria-pressed="false" aria-label="Mark helpful">👍 Helpful</button>
+                <button class="act" data-act="down" aria-pressed="false" aria-label="Mark not relevant">🚫 Not relevant</button>
+                <button class="act copy" data-act="copy" aria-label="Copy link to this page">🔗 Copy link</button>
+              </div>
             </div>`,
           )
           .join("");
+      }
+
+      // Event delegation for the per-result feedback controls.
+      results.addEventListener("click", (e) => {
+        const btn = e.target.closest(".act");
+        if (!btn) return;
+        const card = btn.closest(".result");
+        const r = current[Number(card.dataset.idx)];
+        const act = btn.dataset.act;
+
+        if (act === "copy") {
+          copyLink(btn, r.url);
+          return;
+        }
+
+        // Helpful / Not relevant: mutually-exclusive toggle.
+        const up = card.querySelector('[data-act="up"]');
+        const down = card.querySelector('[data-act="down"]');
+        const target = act === "up" ? up : down;
+        const other = act === "up" ? down : up;
+        const pressed = target.getAttribute("aria-pressed") !== "true";
+        target.setAttribute("aria-pressed", String(pressed));
+        other.setAttribute("aria-pressed", "false");
+        recordFeedback(r, pressed ? (act === "up" ? "helpful" : "not_relevant") : "cleared");
+      });
+
+      // Seam for wiring feedback to a backend later (e.g. POST /api/feedback).
+      // For now it only records locally.
+      function recordFeedback(result, verdict) {
+        console.debug("feedback:", verdict, "→", result.url);
+      }
+
+      async function copyLink(btn, url) {
+        try {
+          await navigator.clipboard.writeText(url);
+          const prev = btn.innerHTML;
+          btn.innerHTML = "✓ Copied";
+          setTimeout(() => { btn.innerHTML = prev; }, 1200);
+        } catch {
+          /* clipboard API unavailable (e.g. non-secure context) — no-op */
+        }
       }
 
       function escapeHtml(s) {
