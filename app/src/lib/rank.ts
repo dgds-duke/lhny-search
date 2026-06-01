@@ -11,8 +11,8 @@ const MAX_BONUS = 0.1;
 /**
  * Aggregate AI Search chunks (which may repeat item.key) into DISTINCT pages,
  * highest-relevance first. Each page keeps the text of its highest-scoring
- * chunk in `bestText` (used for the result snippet). Chunks without an
- * `item.key` are ignored.
+ * chunk in `bestText` (used for the result snippet). Chunks with no `item`, a
+ * missing `item.key`, or an empty `item.key` are ignored.
  *
  * Scoring policy: count-boosted (see tuning constants above).
  */
@@ -27,6 +27,7 @@ export function rankPages(chunks: Chunk[]): RankedPage[] {
       byKey.set(key, { best: chunk.score, bestText: chunk.text, count: 1 });
     } else {
       page.count += 1;
+      // strict > keeps the first-seen chunk's text when scores tie
       if (chunk.score > page.best) {
         page.best = chunk.score;
         page.bestText = chunk.text;

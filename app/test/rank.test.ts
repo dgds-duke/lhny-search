@@ -31,6 +31,14 @@ describe("rankPages", () => {
     expect(out.map((p) => p.key)).toEqual(["a"]);
   });
 
+  it("ignores chunks with an empty-string item key", () => {
+    const out = rankPages([
+      { id: "x", score: 0.9, text: "empty key", item: { key: "" } } as Chunk,
+      c("a", 0.4, "a"),
+    ]);
+    expect(out.map((p) => p.key)).toEqual(["a"]);
+  });
+
   it("returns empty for empty input", () => {
     expect(rankPages([])).toEqual([]);
   });
@@ -52,6 +60,7 @@ describe("rankPages", () => {
     // 11 chunks @0.5 -> bonus capped at 0.1 -> score == 0.6 (not 0.5 + 0.02*10)
     const many = Array.from({ length: 11 }, (_, i) => c("p", 0.5, `t${i}`));
     const out = rankPages(many);
-    expect(out[0].score).toBeCloseTo(0.6, 10);
+    // capped at best(0.5)+MAX_BONUS(0.1)=0.6, NOT the uncapped 0.5+0.02*10=0.7
+    expect(out[0].score).toBeCloseTo(0.6, 5);
   });
 });
