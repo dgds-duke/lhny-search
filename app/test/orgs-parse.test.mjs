@@ -66,4 +66,10 @@ describe("parseOrgRecord", () => {
     expect(r.statewide).toBe(false);
     expect(r.blurb.length).toBeLessThanOrEqual(201);
   });
+  it("drops placeholder/too-short descriptions (e.g. 'ORGANIZ')", () => {
+    const h = `<script type="application/ld+json">${JSON.stringify({ "@graph": [
+      { "@type": "LegalService", name: "X", description: "ORGANIZ" },
+    ]})}</script><h3>Locations Served</h3><div>Kings County</div><h3>x</h3>`;
+    expect(parseOrgRecord(h, "x").blurb).toBe("");
+  });
 });

@@ -57,11 +57,14 @@ export function parseOrgRecord(html, slug) {
   const lsText = m ? parse(m[1]).text : "";
   const { counties, statewide } = countiesFromLocationsServed(lsText);
   const desc = (svc.description || "").replace(/\s+/g, " ").trim();
+  // Some pages carry a placeholder/truncated description (e.g. "ORGANIZ"); a
+  // too-short value isn't a usable blurb, so drop it (the card omits empty blurbs).
+  const blurb = desc.length < 12 ? "" : desc.length > 200 ? desc.slice(0, 200).trimEnd() + "…" : desc;
   return {
     name: (svc.name || slug).trim(),
     url: `https://www.lawhelpny.org/organization/${slug}`,
     phone: svc.telephone || null,
-    blurb: desc.length > 200 ? desc.slice(0, 200).trimEnd() + "…" : desc,
+    blurb,
     counties,
     statewide,
   };
