@@ -5,7 +5,9 @@ const MAX_CHUNKS = 20;
 const SNIPPET_MAX = 240;
 
 function makeSnippet(text: string): string {
-  const t = text.replace(/\s+/g, " ").trim();
+  // String(... ?? "") guards against a null/missing text in the untyped API
+  // response (mirrors scripts/lib/search-rest.mjs).
+  const t = String(text ?? "").replace(/\s+/g, " ").trim();
   return t.length > SNIPPET_MAX ? t.slice(0, SNIPPET_MAX).trimEnd() + "…" : t;
 }
 

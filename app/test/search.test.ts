@@ -73,4 +73,28 @@ describe("handleSearch", () => {
       "https://www.lawhelpny.org/issues/housing/repairs",
     ]);
   });
+
+  it("dedups by URL BEFORE applying the limit (not after)", async () => {
+    // 7 pages; k0 and k1 share one canonical URL. With limit=5, dedup-after-slice
+    // would yield only 4 distinct URLs; dedup-before-slice must yield a full 5.
+    const m: Manifest = {};
+    for (let i = 0; i < 7; i++) {
+      const url = i === 1 ? "https://x/topic0" : `https://x/topic${i}`; // k1 shares k0's URL
+      m[`k${i}.md`] = { url, title: `T${i}`, topic: "t" };
+    }
+    const s = async (): Promise<SearchResponse> => ({
+      success: true,
+      result: {
+        chunks: Array.from({ length: 7 }, (_, i) => ({
+          id: String(i),
+          score: 1 - i * 0.05,
+          text: `c${i}`,
+          item: { key: `k${i}.md` },
+        })),
+      },
+    });
+    const out = await handleSearch("q", s, m, 5);
+    expect(out).toHaveLength(5);
+    expect(new Set(out.map((r) => r.url)).size).toBe(5);
+  });
 });

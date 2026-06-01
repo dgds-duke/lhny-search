@@ -75,7 +75,7 @@
           .map(
             (r) => `
             <div class="result">
-              <a href="${r.url}" target="_blank" rel="noopener">${escapeHtml(r.title)}</a>
+              <a href="${safeHref(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.title)}</a>
               <div class="meta">
                 ${r.topic ? `<span class="tag">${escapeHtml(r.topic)}</span>` : ""}
                 <span>relevance ${r.score.toFixed(3)}</span>
@@ -90,6 +90,12 @@
         return String(s).replace(/[&<>"']/g, (c) =>
           ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
         );
+      }
+
+      // Only allow http(s) links and escape the value, so a malformed/hostile
+      // URL can't break out of the attribute or run a javascript: scheme.
+      function safeHref(url) {
+        return /^https?:\/\//i.test(String(url)) ? escapeHtml(url) : "#";
       }
     </script>
   </body>
