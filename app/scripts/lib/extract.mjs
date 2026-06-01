@@ -26,7 +26,7 @@ export function extractMainText(html) {
   const root = parse(html);
   const main = root.querySelector("#content") ?? root.querySelector("main");
   if (!main) return "";
-  main.querySelectorAll("script, style, nav").forEach((n) => n.remove());
+  main.querySelectorAll("script, style, nav, .topic-issue-nav").forEach((n) => n.remove());
   return main.structuredText
     .split("\n")
     .map((line) => line.trim())

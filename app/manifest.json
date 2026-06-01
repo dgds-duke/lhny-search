@@ -1,0 +1,1047 @@
+{
+  "issues/LGBTQIA.md": {
+    "url": "https://www.lawhelpny.org/issues/LGBTQIA",
+    "title": "LGBTQIA+",
+    "topic": "LGBTQIA"
+  },
+  "issues/LGBTQIA/family.md": {
+    "url": "https://www.lawhelpny.org/issues/LGBTQIA/family",
+    "title": "Family",
+    "topic": "LGBTQIA"
+  },
+  "issues/LGBTQIA/health.md": {
+    "url": "https://www.lawhelpny.org/issues/LGBTQIA/health",
+    "title": "Health",
+    "topic": "LGBTQIA"
+  },
+  "issues/LGBTQIA/legal-name-and-gender-changes.md": {
+    "url": "https://www.lawhelpny.org/issues/LGBTQIA/legal-name-and-gender-changes",
+    "title": "Legal name and gender changes",
+    "topic": "LGBTQIA"
+  },
+  "issues/LGBTQIA/rights-and-discrimination.md": {
+    "url": "https://www.lawhelpny.org/issues/LGBTQIA/rights-and-discrimination",
+    "title": "Rights and discrimination",
+    "topic": "LGBTQIA"
+  },
+  "issues/LGBTQIA/rights-and-discrimination__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/LGBTQIA/rights-and-discrimination__page-0",
+    "title": "Rights and discrimination",
+    "topic": "LGBTQIA"
+  },
+  "issues/LGBTQIA/rights-and-discrimination__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/LGBTQIA/rights-and-discrimination__page-1",
+    "title": "Rights and discrimination",
+    "topic": "LGBTQIA"
+  },
+  "issues/LGBTQIA/safety.md": {
+    "url": "https://www.lawhelpny.org/issues/LGBTQIA/safety",
+    "title": "Safety",
+    "topic": "LGBTQIA"
+  },
+  "issues/LGBTQIA/youth-and-minors.md": {
+    "url": "https://www.lawhelpny.org/issues/LGBTQIA/youth-and-minors",
+    "title": "Youth and minors",
+    "topic": "LGBTQIA"
+  },
+  "issues/consequences-of-criminal-charges.md": {
+    "url": "https://www.lawhelpny.org/issues/consequences-of-criminal-charges",
+    "title": "Records for Crimes",
+    "topic": "consequences-of-criminal-charges"
+  },
+  "issues/consequences-of-criminal-charges/certificates-that-show-rehabilitation.md": {
+    "url": "https://www.lawhelpny.org/issues/consequences-of-criminal-charges/certificates-that-show-rehabilitation",
+    "title": "Certificate of Relief from Disabilities and Certificate of Good Conduct",
+    "topic": "consequences-of-criminal-charges"
+  },
+  "issues/consequences-of-criminal-charges/criminal-charges-and-immigration.md": {
+    "url": "https://www.lawhelpny.org/issues/consequences-of-criminal-charges/criminal-charges-and-immigration",
+    "title": "Criminal charges and immigration",
+    "topic": "consequences-of-criminal-charges"
+  },
+  "issues/consequences-of-criminal-charges/criminal-records.md": {
+    "url": "https://www.lawhelpny.org/issues/consequences-of-criminal-charges/criminal-records",
+    "title": "Criminal records",
+    "topic": "consequences-of-criminal-charges"
+  },
+  "issues/consequences-of-criminal-charges/government-benefits-and-criminal-convictions.md": {
+    "url": "https://www.lawhelpny.org/issues/consequences-of-criminal-charges/government-benefits-and-criminal-convictions",
+    "title": "Government benefits and criminal convictions",
+    "topic": "consequences-of-criminal-charges"
+  },
+  "issues/consequences-of-criminal-charges/housing-and-criminal-charges.md": {
+    "url": "https://www.lawhelpny.org/issues/consequences-of-criminal-charges/housing-and-criminal-charges",
+    "title": "Housing and criminal charges",
+    "topic": "consequences-of-criminal-charges"
+  },
+  "issues/consequences-of-criminal-charges/voting-rights.md": {
+    "url": "https://www.lawhelpny.org/issues/consequences-of-criminal-charges/voting-rights",
+    "title": "Voting rights",
+    "topic": "consequences-of-criminal-charges"
+  },
+  "issues/consumer.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer",
+    "title": "Money and taxes",
+    "topic": "consumer"
+  },
+  "issues/consumer/bankruptcy.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/bankruptcy",
+    "title": "Bankruptcy",
+    "topic": "consumer"
+  },
+  "issues/consumer/consumer-rights-of-immigrants.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/consumer-rights-of-immigrants",
+    "title": "Money and tax issues for immigrants",
+    "topic": "consumer"
+  },
+  "issues/consumer/credit-and-credit-repair.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/credit-and-credit-repair",
+    "title": "Credit",
+    "topic": "consumer"
+  },
+  "issues/consumer/debt-collection-garnishment-repossession.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/debt-collection-garnishment-repossession",
+    "title": "Debt collection",
+    "topic": "consumer"
+  },
+  "issues/consumer/debt-collection-garnishment-repossession__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/debt-collection-garnishment-repossession__page-0",
+    "title": "Debt collection",
+    "topic": "consumer"
+  },
+  "issues/consumer/debt-collection-garnishment-repossession__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/debt-collection-garnishment-repossession__page-1",
+    "title": "Debt collection",
+    "topic": "consumer"
+  },
+  "issues/consumer/earned-income-tax-credit-and-other-tax-credit.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/earned-income-tax-credit-and-other-tax-credit",
+    "title": "Taxes",
+    "topic": "consumer"
+  },
+  "issues/consumer/foreclosure.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/foreclosure",
+    "title": "Foreclosure",
+    "topic": "consumer"
+  },
+  "issues/consumer/foreclosure__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/foreclosure__page-0",
+    "title": "Foreclosure",
+    "topic": "consumer"
+  },
+  "issues/consumer/foreclosure__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/foreclosure__page-1",
+    "title": "Foreclosure",
+    "topic": "consumer"
+  },
+  "issues/consumer/home-loans-and-predatory-lending.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/home-loans-and-predatory-lending",
+    "title": "Owning or buying a home",
+    "topic": "consumer"
+  },
+  "issues/consumer/identity-theft.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/identity-theft",
+    "title": "Identity theft",
+    "topic": "consumer"
+  },
+  "issues/consumer/small-claims-court.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/small-claims-court",
+    "title": "Small Claims Court",
+    "topic": "consumer"
+  },
+  "issues/consumer/student-loans.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/student-loans",
+    "title": "Student loans",
+    "topic": "consumer"
+  },
+  "issues/consumer/unfair-sales-practices-and-consumer-fraud.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/unfair-sales-practices-and-consumer-fraud",
+    "title": "Fraud and unfair sales practices",
+    "topic": "consumer"
+  },
+  "issues/consumer/unfair-sales-practices-and-consumer-fraud__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/unfair-sales-practices-and-consumer-fraud__page-0",
+    "title": "Fraud and unfair sales practices",
+    "topic": "consumer"
+  },
+  "issues/consumer/unfair-sales-practices-and-consumer-fraud__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/consumer/unfair-sales-practices-and-consumer-fraud__page-1",
+    "title": "Fraud and unfair sales practices",
+    "topic": "consumer"
+  },
+  "issues/courts-lawyers.md": {
+    "url": "https://www.lawhelpny.org/issues/courts-lawyers",
+    "title": "Courts and Lawyers",
+    "topic": "courts-lawyers"
+  },
+  "issues/courts-lawyers/going-to-court.md": {
+    "url": "https://www.lawhelpny.org/issues/courts-lawyers/going-to-court",
+    "title": "Going to Court",
+    "topic": "courts-lawyers"
+  },
+  "issues/courts-lawyers/going-to-court__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/courts-lawyers/going-to-court__page-0",
+    "title": "Going to Court",
+    "topic": "courts-lawyers"
+  },
+  "issues/courts-lawyers/going-to-court__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/courts-lawyers/going-to-court__page-1",
+    "title": "Going to Court",
+    "topic": "courts-lawyers"
+  },
+  "issues/courts-lawyers/legal-research.md": {
+    "url": "https://www.lawhelpny.org/issues/courts-lawyers/legal-research",
+    "title": "Legal research",
+    "topic": "courts-lawyers"
+  },
+  "issues/courts-lawyers/mediation.md": {
+    "url": "https://www.lawhelpny.org/issues/courts-lawyers/mediation",
+    "title": "Mediation",
+    "topic": "courts-lawyers"
+  },
+  "issues/courts-lawyers/representing-yourself.md": {
+    "url": "https://www.lawhelpny.org/issues/courts-lawyers/representing-yourself",
+    "title": "Representing yourself",
+    "topic": "courts-lawyers"
+  },
+  "issues/courts-lawyers/working-with-a-lawyer.md": {
+    "url": "https://www.lawhelpny.org/issues/courts-lawyers/working-with-a-lawyer",
+    "title": "Working with a lawyer",
+    "topic": "courts-lawyers"
+  },
+  "issues/discrimination-and-civil-rights.md": {
+    "url": "https://www.lawhelpny.org/issues/discrimination-and-civil-rights",
+    "title": "Civil Rights and Discrimination",
+    "topic": "discrimination-and-civil-rights"
+  },
+  "issues/discrimination-and-civil-rights/disability-and-employment-rights.md": {
+    "url": "https://www.lawhelpny.org/issues/discrimination-and-civil-rights/disability-and-employment-rights",
+    "title": "Disability and employment",
+    "topic": "discrimination-and-civil-rights"
+  },
+  "issues/discrimination-and-civil-rights/hiv-status-discrimination.md": {
+    "url": "https://www.lawhelpny.org/issues/discrimination-and-civil-rights/hiv-status-discrimination",
+    "title": "HIV discrimination in the workplace",
+    "topic": "discrimination-and-civil-rights"
+  },
+  "issues/discrimination-and-civil-rights/job-discrimination-sexual-harassment.md": {
+    "url": "https://www.lawhelpny.org/issues/discrimination-and-civil-rights/job-discrimination-sexual-harassment",
+    "title": "Discrimination and harassment",
+    "topic": "discrimination-and-civil-rights"
+  },
+  "issues/discrimination-and-civil-rights/native-american-law-issues.md": {
+    "url": "https://www.lawhelpny.org/issues/discrimination-and-civil-rights/native-american-law-issues",
+    "title": "Native American law and issues",
+    "topic": "discrimination-and-civil-rights"
+  },
+  "issues/discrimination-and-civil-rights/other-discrimination-problems.md": {
+    "url": "https://www.lawhelpny.org/issues/discrimination-and-civil-rights/other-discrimination-problems",
+    "title": "Other discrimination problems",
+    "topic": "discrimination-and-civil-rights"
+  },
+  "issues/discrimination-and-civil-rights/other-discrimination-problems__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/discrimination-and-civil-rights/other-discrimination-problems__page-0",
+    "title": "Other discrimination problems",
+    "topic": "discrimination-and-civil-rights"
+  },
+  "issues/discrimination-and-civil-rights/other-discrimination-problems__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/discrimination-and-civil-rights/other-discrimination-problems__page-1",
+    "title": "Other discrimination problems",
+    "topic": "discrimination-and-civil-rights"
+  },
+  "issues/discrimination-and-civil-rights/pregnancy-breastfeeding-birth-control-and-abo.md": {
+    "url": "https://www.lawhelpny.org/issues/discrimination-and-civil-rights/pregnancy-breastfeeding-birth-control-and-abo",
+    "title": "Women's health",
+    "topic": "discrimination-and-civil-rights"
+  },
+  "issues/discrimination-and-civil-rights/prisoners-rights.md": {
+    "url": "https://www.lawhelpny.org/issues/discrimination-and-civil-rights/prisoners-rights",
+    "title": "Prisoners' Rights",
+    "topic": "discrimination-and-civil-rights"
+  },
+  "issues/discrimination-and-civil-rights/rights-of-people-with-disabilities-in-public.md": {
+    "url": "https://www.lawhelpny.org/issues/discrimination-and-civil-rights/rights-of-people-with-disabilities-in-public",
+    "title": "Rights of people with disabilities in public places",
+    "topic": "discrimination-and-civil-rights"
+  },
+  "issues/discrimination-and-civil-rights/voting-rights.md": {
+    "url": "https://www.lawhelpny.org/issues/discrimination-and-civil-rights/voting-rights",
+    "title": "Voting rights",
+    "topic": "discrimination-and-civil-rights"
+  },
+  "issues/education.md": {
+    "url": "https://www.lawhelpny.org/issues/education",
+    "title": "Education",
+    "topic": "education"
+  },
+  "issues/education/higher-education-and-financial-aid.md": {
+    "url": "https://www.lawhelpny.org/issues/education/higher-education-and-financial-aid",
+    "title": "Higher education and financial aid",
+    "topic": "education"
+  },
+  "issues/education/school-access-and-enrollment.md": {
+    "url": "https://www.lawhelpny.org/issues/education/school-access-and-enrollment",
+    "title": "School access and enrollment",
+    "topic": "education"
+  },
+  "issues/education/school-services-and-support.md": {
+    "url": "https://www.lawhelpny.org/issues/education/school-services-and-support",
+    "title": "School services and support",
+    "topic": "education"
+  },
+  "issues/education/student-rights-protections.md": {
+    "url": "https://www.lawhelpny.org/issues/education/student-rights-protections",
+    "title": "Student rights and protections",
+    "topic": "education"
+  },
+  "issues/education/student-rights-protections__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/education/student-rights-protections__page-0",
+    "title": "Student rights and protections",
+    "topic": "education"
+  },
+  "issues/education/student-rights-protections__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/education/student-rights-protections__page-1",
+    "title": "Student rights and protections",
+    "topic": "education"
+  },
+  "issues/family-juvenile.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile",
+    "title": "Family",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/adoption.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/adoption",
+    "title": "Adoption",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/child-support.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/child-support",
+    "title": "Child support",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/child-support__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/child-support__page-0",
+    "title": "Child support",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/child-support__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/child-support__page-1",
+    "title": "Child support",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/custody-visitation-not-in-divorce.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/custody-visitation-not-in-divorce",
+    "title": "Custody and visitation",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/custody-visitation-not-in-divorce__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/custody-visitation-not-in-divorce__page-0",
+    "title": "Custody and visitation",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/custody-visitation-not-in-divorce__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/custody-visitation-not-in-divorce__page-1",
+    "title": "Custody and visitation",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/divorce-and-spousal-support.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/divorce-and-spousal-support",
+    "title": "Divorce & Separation",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/divorce-and-spousal-support__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/divorce-and-spousal-support__page-0",
+    "title": "Divorce & Separation",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/divorce-and-spousal-support__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/divorce-and-spousal-support__page-1",
+    "title": "Divorce & Separation",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/family-issues-for-people-with-criminal-record.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/family-issues-for-people-with-criminal-record",
+    "title": "Criminal issues and family",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/foster-care.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/foster-care",
+    "title": "Foster care",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/guardianship-of-a-child.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/guardianship-of-a-child",
+    "title": "Guardianship",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/guardianship-of-a-child__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/guardianship-of-a-child__page-0",
+    "title": "Guardianship",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/guardianship-of-a-child__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/guardianship-of-a-child__page-1",
+    "title": "Guardianship",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/juvenile-delinquency-and-pins.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/juvenile-delinquency-and-pins",
+    "title": "Juvenile delinquency",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/name-change-not-in-divorce.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/name-change-not-in-divorce",
+    "title": "Name change",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/paternity.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/paternity",
+    "title": "Paternity",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/rights-of-teenagers-and-children.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/rights-of-teenagers-and-children",
+    "title": "Rights of minors",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/rights-of-teenagers-and-children__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/rights-of-teenagers-and-children__page-0",
+    "title": "Rights of minors",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/rights-of-teenagers-and-children__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/rights-of-teenagers-and-children__page-1",
+    "title": "Rights of minors",
+    "topic": "family-juvenile"
+  },
+  "issues/family-juvenile/veteran-and-military-families.md": {
+    "url": "https://www.lawhelpny.org/issues/family-juvenile/veteran-and-military-families",
+    "title": "Military families",
+    "topic": "family-juvenile"
+  },
+  "issues/health.md": {
+    "url": "https://www.lawhelpny.org/issues/health",
+    "title": "Health",
+    "topic": "health"
+  },
+  "issues/health/blindness-and-low-vision.md": {
+    "url": "https://www.lawhelpny.org/issues/health/blindness-and-low-vision",
+    "title": "Blindness and low vision",
+    "topic": "health"
+  },
+  "issues/health/cancer.md": {
+    "url": "https://www.lawhelpny.org/issues/health/cancer",
+    "title": "Cancer",
+    "topic": "health"
+  },
+  "issues/health/health-care-for-immigrants-including-language.md": {
+    "url": "https://www.lawhelpny.org/issues/health/health-care-for-immigrants-including-language",
+    "title": "Immigrant health",
+    "topic": "health"
+  },
+  "issues/health/medicaid-family-health-plus-child-health-plus.md": {
+    "url": "https://www.lawhelpny.org/issues/health/medicaid-family-health-plus-child-health-plus",
+    "title": "Medicaid, MSP & Child Health Plus",
+    "topic": "health"
+  },
+  "issues/health/medicaidmltc-fair-hearings.md": {
+    "url": "https://www.lawhelpny.org/issues/health/medicaidmltc-fair-hearings",
+    "title": "Medicaid/MLTC Fair Hearings",
+    "topic": "health"
+  },
+  "issues/health/mental-health.md": {
+    "url": "https://www.lawhelpny.org/issues/health/mental-health",
+    "title": "Mental health",
+    "topic": "health"
+  },
+  "issues/health/patients-rights-other-health-related-rights.md": {
+    "url": "https://www.lawhelpny.org/issues/health/patients-rights-other-health-related-rights",
+    "title": "Patients' rights",
+    "topic": "health"
+  },
+  "issues/health/patients-rights-other-health-related-rights__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/health/patients-rights-other-health-related-rights__page-0",
+    "title": "Patients' rights",
+    "topic": "health"
+  },
+  "issues/health/patients-rights-other-health-related-rights__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/health/patients-rights-other-health-related-rights__page-1",
+    "title": "Patients' rights",
+    "topic": "health"
+  },
+  "issues/health/private-health-insurance-cobra.md": {
+    "url": "https://www.lawhelpny.org/issues/health/private-health-insurance-cobra",
+    "title": "Private health insurance and COBRA",
+    "topic": "health"
+  },
+  "issues/health/rights-and-options-for-the-uninsured.md": {
+    "url": "https://www.lawhelpny.org/issues/health/rights-and-options-for-the-uninsured",
+    "title": "Health insurance",
+    "topic": "health"
+  },
+  "issues/housing.md": {
+    "url": "https://www.lawhelpny.org/issues/housing",
+    "title": "Housing",
+    "topic": "housing"
+  },
+  "issues/housing/disability-and-housing.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/disability-and-housing",
+    "title": "Disability and housing",
+    "topic": "housing"
+  },
+  "issues/housing/eviction.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/eviction",
+    "title": "Eviction",
+    "topic": "housing"
+  },
+  "issues/housing/eviction__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/eviction__page-0",
+    "title": "Eviction",
+    "topic": "housing"
+  },
+  "issues/housing/eviction__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/eviction__page-1",
+    "title": "Eviction",
+    "topic": "housing"
+  },
+  "issues/housing/eviction__page-2.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/eviction__page-2",
+    "title": "Eviction",
+    "topic": "housing"
+  },
+  "issues/housing/homeless-families-and-individuals.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/homeless-families-and-individuals",
+    "title": "Homelessness",
+    "topic": "housing"
+  },
+  "issues/housing/housing-discrimination.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/housing-discrimination",
+    "title": "Housing discrimination",
+    "topic": "housing"
+  },
+  "issues/housing/mobile-home-park-tenants.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/mobile-home-park-tenants",
+    "title": "Mobile homes",
+    "topic": "housing"
+  },
+  "issues/housing/public-housing-and-section-8.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/public-housing-and-section-8",
+    "title": "Public housing",
+    "topic": "housing"
+  },
+  "issues/housing/public-housing-and-section-8__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/public-housing-and-section-8__page-0",
+    "title": "Public housing",
+    "topic": "housing"
+  },
+  "issues/housing/public-housing-and-section-8__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/public-housing-and-section-8__page-1",
+    "title": "Public housing",
+    "topic": "housing"
+  },
+  "issues/housing/rent-stabilization-and-other-rent-laws.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/rent-stabilization-and-other-rent-laws",
+    "title": "Renting",
+    "topic": "housing"
+  },
+  "issues/housing/rent-stabilization-and-other-rent-laws__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/rent-stabilization-and-other-rent-laws__page-0",
+    "title": "Renting",
+    "topic": "housing"
+  },
+  "issues/housing/rent-stabilization-and-other-rent-laws__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/rent-stabilization-and-other-rent-laws__page-1",
+    "title": "Renting",
+    "topic": "housing"
+  },
+  "issues/housing/repairs-and-bad-conditions.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/repairs-and-bad-conditions",
+    "title": "Repairs",
+    "topic": "housing"
+  },
+  "issues/housing/repairs-and-bad-conditions__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/repairs-and-bad-conditions__page-0",
+    "title": "Repairs",
+    "topic": "housing"
+  },
+  "issues/housing/repairs-and-bad-conditions__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/repairs-and-bad-conditions__page-1",
+    "title": "Repairs",
+    "topic": "housing"
+  },
+  "issues/housing/repairs-and-bad-conditions__page-2.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/repairs-and-bad-conditions__page-2",
+    "title": "Repairs",
+    "topic": "housing"
+  },
+  "issues/housing/senior-citizen-rent-increase-exemption-scrie.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/senior-citizen-rent-increase-exemption-scrie",
+    "title": "Special protections against rent increases (NYC)",
+    "topic": "housing"
+  },
+  "issues/housing/sro-housing.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/sro-housing",
+    "title": "Single room occupancy housing (SRO)",
+    "topic": "housing"
+  },
+  "issues/housing/tenant-group-representation.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/tenant-group-representation",
+    "title": "Tenant organizing",
+    "topic": "housing"
+  },
+  "issues/housing/tenants-rights-and-landlords-rights.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/tenants-rights-and-landlords-rights",
+    "title": "Tenant and homeowner rights",
+    "topic": "housing"
+  },
+  "issues/housing/tenants-rights-and-landlords-rights__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/tenants-rights-and-landlords-rights__page-0",
+    "title": "Tenant and homeowner rights",
+    "topic": "housing"
+  },
+  "issues/housing/tenants-rights-and-landlords-rights__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/tenants-rights-and-landlords-rights__page-1",
+    "title": "Tenant and homeowner rights",
+    "topic": "housing"
+  },
+  "issues/housing/tenants-rights-and-landlords-rights__page-2.md": {
+    "url": "https://www.lawhelpny.org/issues/housing/tenants-rights-and-landlords-rights__page-2",
+    "title": "Tenant and homeowner rights",
+    "topic": "housing"
+  },
+  "issues/immigrationimmigrants.md": {
+    "url": "https://www.lawhelpny.org/issues/immigrationimmigrants",
+    "title": "Immigration",
+    "topic": "immigrationimmigrants"
+  },
+  "issues/immigrationimmigrants/access-to-immigration-status.md": {
+    "url": "https://www.lawhelpny.org/issues/immigrationimmigrants/access-to-immigration-status",
+    "title": "Access to Immigration Status",
+    "topic": "immigrationimmigrants"
+  },
+  "issues/immigrationimmigrants/battered-spouse-waiver.md": {
+    "url": "https://www.lawhelpny.org/issues/immigrationimmigrants/battered-spouse-waiver",
+    "title": "Battered Spouse Waiver",
+    "topic": "immigrationimmigrants"
+  },
+  "issues/immigrationimmigrants/becoming-a-us-citizen.md": {
+    "url": "https://www.lawhelpny.org/issues/immigrationimmigrants/becoming-a-us-citizen",
+    "title": "Citizenship",
+    "topic": "immigrationimmigrants"
+  },
+  "issues/immigrationimmigrants/deferred-action-for-childhood-arrivals-daca.md": {
+    "url": "https://www.lawhelpny.org/issues/immigrationimmigrants/deferred-action-for-childhood-arrivals-daca",
+    "title": "DACA",
+    "topic": "immigrationimmigrants"
+  },
+  "issues/immigrationimmigrants/deportation-removal.md": {
+    "url": "https://www.lawhelpny.org/issues/immigrationimmigrants/deportation-removal",
+    "title": "Deportation",
+    "topic": "immigrationimmigrants"
+  },
+  "issues/immigrationimmigrants/deportation-removal__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/immigrationimmigrants/deportation-removal__page-0",
+    "title": "Deportation",
+    "topic": "immigrationimmigrants"
+  },
+  "issues/immigrationimmigrants/deportation-removal__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/immigrationimmigrants/deportation-removal__page-1",
+    "title": "Deportation",
+    "topic": "immigrationimmigrants"
+  },
+  "issues/immigrationimmigrants/getting-permanent-residence-green-card.md": {
+    "url": "https://www.lawhelpny.org/issues/immigrationimmigrants/getting-permanent-residence-green-card",
+    "title": "Green cards",
+    "topic": "immigrationimmigrants"
+  },
+  "issues/immigrationimmigrants/immigrants-domestic-violence-vawa.md": {
+    "url": "https://www.lawhelpny.org/issues/immigrationimmigrants/immigrants-domestic-violence-vawa",
+    "title": "Domestic violence",
+    "topic": "immigrationimmigrants"
+  },
+  "issues/immigrationimmigrants/immigrants-working-in-the-us.md": {
+    "url": "https://www.lawhelpny.org/issues/immigrationimmigrants/immigrants-working-in-the-us",
+    "title": "Working in the U.S.",
+    "topic": "immigrationimmigrants"
+  },
+  "issues/immigrationimmigrants/protections-for-asylees-and-refugees.md": {
+    "url": "https://www.lawhelpny.org/issues/immigrationimmigrants/protections-for-asylees-and-refugees",
+    "title": "Asylum",
+    "topic": "immigrationimmigrants"
+  },
+  "issues/immigrationimmigrants/rights-of-immigrant-children-teenagers-1.md": {
+    "url": "https://www.lawhelpny.org/issues/immigrationimmigrants/rights-of-immigrant-children-teenagers-1",
+    "title": "Immigrant youth",
+    "topic": "immigrationimmigrants"
+  },
+  "issues/immigrationimmigrants/temporary-protected-status-tps.md": {
+    "url": "https://www.lawhelpny.org/issues/immigrationimmigrants/temporary-protected-status-tps",
+    "title": "Temporary Protected Status (TPS)",
+    "topic": "immigrationimmigrants"
+  },
+  "issues/immigrationimmigrants/victims-of-crimes.md": {
+    "url": "https://www.lawhelpny.org/issues/immigrationimmigrants/victims-of-crimes",
+    "title": "Victims of human trafficking or other crimes",
+    "topic": "immigrationimmigrants"
+  },
+  "issues/immigrationimmigrants/visas-information-for-temporary-visitors.md": {
+    "url": "https://www.lawhelpny.org/issues/immigrationimmigrants/visas-information-for-temporary-visitors",
+    "title": "Visas",
+    "topic": "immigrationimmigrants"
+  },
+  "issues/life-planning.md": {
+    "url": "https://www.lawhelpny.org/issues/life-planning",
+    "title": "Life Planning",
+    "topic": "life-planning"
+  },
+  "issues/life-planning/guardianship.md": {
+    "url": "https://www.lawhelpny.org/issues/life-planning/guardianship",
+    "title": "Guardianship",
+    "topic": "life-planning"
+  },
+  "issues/life-planning/living-wills-health-care-proxies-powers-of-at.md": {
+    "url": "https://www.lawhelpny.org/issues/life-planning/living-wills-health-care-proxies-powers-of-at",
+    "title": "Living will, health care proxy, and Power of Attorney",
+    "topic": "life-planning"
+  },
+  "issues/life-planning/nursing-homes-long-term-care-home-care.md": {
+    "url": "https://www.lawhelpny.org/issues/life-planning/nursing-homes-long-term-care-home-care",
+    "title": "Nursing homes and long-term care",
+    "topic": "life-planning"
+  },
+  "issues/life-planning/wills-estates.md": {
+    "url": "https://www.lawhelpny.org/issues/life-planning/wills-estates",
+    "title": "Wills and estates",
+    "topic": "life-planning"
+  },
+  "issues/life-planning/wills-estates__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/life-planning/wills-estates__page-0",
+    "title": "Wills and estates",
+    "topic": "life-planning"
+  },
+  "issues/life-planning/wills-estates__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/life-planning/wills-estates__page-1",
+    "title": "Wills and estates",
+    "topic": "life-planning"
+  },
+  "issues/public-benefits.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits",
+    "title": "Public benefits",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/child-care.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/child-care",
+    "title": "Child care",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/fair-hearings.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/fair-hearings",
+    "title": "Fair hearings",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/food-stamps-and-feeding-programs.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/food-stamps-and-feeding-programs",
+    "title": "SNAP benefits (food stamps)",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/general-information-about-disaster-relief.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/general-information-about-disaster-relief",
+    "title": "Disaster aid",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/hivaids-related-benefits.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/hivaids-related-benefits",
+    "title": "HIV/AIDS",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/home-energy-assistance-program-heap-and-publi.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/home-energy-assistance-program-heap-and-publi",
+    "title": "Utilities assistance",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/public-benefits-for-immigrants.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/public-benefits-for-immigrants",
+    "title": "Public benefits for immigrants",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/rent-assistance-emergencies-and-vouchers.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/rent-assistance-emergencies-and-vouchers",
+    "title": "Emergency rent assistance",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/social-security-disability.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/social-security-disability",
+    "title": "Social Security Disability Insurance (SSDI)",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/social-security-retirement-and-survivors-bene.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/social-security-retirement-and-survivors-bene",
+    "title": "Survivor's social security benefits",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/ssi-for-disabled-adults.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/ssi-for-disabled-adults",
+    "title": "Supplemental Security Income (SSI)",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/ssi-for-disabled-adults__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/ssi-for-disabled-adults__page-0",
+    "title": "Supplemental Security Income (SSI)",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/ssi-for-disabled-adults__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/ssi-for-disabled-adults__page-1",
+    "title": "Supplemental Security Income (SSI)",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/veterans-benefits.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/veterans-benefits",
+    "title": "Veterans' benefits",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/welfarepublic-assistance.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/welfarepublic-assistance",
+    "title": "Welfare",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/welfarepublic-assistance__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/welfarepublic-assistance__page-0",
+    "title": "Welfare",
+    "topic": "public-benefits"
+  },
+  "issues/public-benefits/welfarepublic-assistance__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/public-benefits/welfarepublic-assistance__page-1",
+    "title": "Welfare",
+    "topic": "public-benefits"
+  },
+  "issues/safety.md": {
+    "url": "https://www.lawhelpny.org/issues/safety",
+    "title": "Safety",
+    "topic": "safety"
+  },
+  "issues/safety/child-neglect-abuse.md": {
+    "url": "https://www.lawhelpny.org/issues/safety/child-neglect-abuse",
+    "title": "Child abuse and neglect",
+    "topic": "safety"
+  },
+  "issues/safety/child-neglect-abuse__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/safety/child-neglect-abuse__page-0",
+    "title": "Child abuse and neglect",
+    "topic": "safety"
+  },
+  "issues/safety/child-neglect-abuse__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/safety/child-neglect-abuse__page-1",
+    "title": "Child abuse and neglect",
+    "topic": "safety"
+  },
+  "issues/safety/domestic-violence-and-orders-of-protection.md": {
+    "url": "https://www.lawhelpny.org/issues/safety/domestic-violence-and-orders-of-protection",
+    "title": "Domestic violence",
+    "topic": "safety"
+  },
+  "issues/safety/domestic-violence-and-orders-of-protection__page-0.md": {
+    "url": "https://www.lawhelpny.org/issues/safety/domestic-violence-and-orders-of-protection__page-0",
+    "title": "Domestic violence",
+    "topic": "safety"
+  },
+  "issues/safety/domestic-violence-and-orders-of-protection__page-1.md": {
+    "url": "https://www.lawhelpny.org/issues/safety/domestic-violence-and-orders-of-protection__page-1",
+    "title": "Domestic violence",
+    "topic": "safety"
+  },
+  "issues/safety/domestic-violence-and-orders-of-protection__page-2.md": {
+    "url": "https://www.lawhelpny.org/issues/safety/domestic-violence-and-orders-of-protection__page-2",
+    "title": "Domestic violence",
+    "topic": "safety"
+  },
+  "issues/safety/encounters-with-police.md": {
+    "url": "https://www.lawhelpny.org/issues/safety/encounters-with-police",
+    "title": "Encounters with police",
+    "topic": "safety"
+  },
+  "issues/safety/personalsafety.md": {
+    "url": "https://www.lawhelpny.org/issues/safety/personalsafety",
+    "title": "Personal safety and prevention",
+    "topic": "safety"
+  },
+  "issues/seniors/age-discrimination.md": {
+    "url": "https://www.lawhelpny.org/issues/seniors/age-discrimination",
+    "title": "Age Discrimination",
+    "topic": "seniors"
+  },
+  "issues/seniors/consumer-problems-for-seniors.md": {
+    "url": "https://www.lawhelpny.org/issues/seniors/consumer-problems-for-seniors",
+    "title": "Consumer problems for seniors",
+    "topic": "seniors"
+  },
+  "issues/seniors/elder-abuse.md": {
+    "url": "https://www.lawhelpny.org/issues/seniors/elder-abuse",
+    "title": "Elder abuse",
+    "topic": "seniors"
+  },
+  "issues/seniors/housing-issues-for-seniors.md": {
+    "url": "https://www.lawhelpny.org/issues/seniors/housing-issues-for-seniors",
+    "title": "Housing issues for seniors",
+    "topic": "seniors"
+  },
+  "issues/seniors/medicare-and-medigap.md": {
+    "url": "https://www.lawhelpny.org/issues/seniors/medicare-and-medigap",
+    "title": "Medicare & Medigap",
+    "topic": "seniors"
+  },
+  "issues/seniors/pensions-retirement-and-financial-planning.md": {
+    "url": "https://www.lawhelpny.org/issues/seniors/pensions-retirement-and-financial-planning",
+    "title": "Pensions and retirement",
+    "topic": "seniors"
+  },
+  "issues/veterans-and-military.md": {
+    "url": "https://www.lawhelpny.org/issues/veterans-and-military",
+    "title": "Veterans and Military",
+    "topic": "veterans-and-military"
+  },
+  "issues/veterans-and-military/appeals.md": {
+    "url": "https://www.lawhelpny.org/issues/veterans-and-military/appeals",
+    "title": "Appeals",
+    "topic": "veterans-and-military"
+  },
+  "issues/veterans-and-military/disabled-veterans.md": {
+    "url": "https://www.lawhelpny.org/issues/veterans-and-military/disabled-veterans",
+    "title": "Disabled veterans",
+    "topic": "veterans-and-military"
+  },
+  "issues/veterans-and-military/insurance-for-veterans-and-family-members.md": {
+    "url": "https://www.lawhelpny.org/issues/veterans-and-military/insurance-for-veterans-and-family-members",
+    "title": "Insurance for veterans and their families",
+    "topic": "veterans-and-military"
+  },
+  "issues/veterans-and-military/interactive-forms-for-veterans-and-servicemem.md": {
+    "url": "https://www.lawhelpny.org/issues/veterans-and-military/interactive-forms-for-veterans-and-servicemem",
+    "title": "Interactive forms for veterans",
+    "topic": "veterans-and-military"
+  },
+  "issues/veterans-and-military/military-service-records-discharge-issues-for.md": {
+    "url": "https://www.lawhelpny.org/issues/veterans-and-military/military-service-records-discharge-issues-for",
+    "title": "Military service records and forms",
+    "topic": "veterans-and-military"
+  },
+  "issues/veterans-and-military/reservists-and-national-guard.md": {
+    "url": "https://www.lawhelpny.org/issues/veterans-and-military/reservists-and-national-guard",
+    "title": "Reservists and National Guard",
+    "topic": "veterans-and-military"
+  },
+  "issues/veterans-and-military/senior-veterans.md": {
+    "url": "https://www.lawhelpny.org/issues/veterans-and-military/senior-veterans",
+    "title": "Senior veterans",
+    "topic": "veterans-and-military"
+  },
+  "issues/veterans-and-military/tax-issues-for-veterans-and-servicemembers.md": {
+    "url": "https://www.lawhelpny.org/issues/veterans-and-military/tax-issues-for-veterans-and-servicemembers",
+    "title": "Tax issues for veterans",
+    "topic": "veterans-and-military"
+  },
+  "issues/veterans-and-military/veteran-and-servicemember-rights-in-housing-a.md": {
+    "url": "https://www.lawhelpny.org/issues/veterans-and-military/veteran-and-servicemember-rights-in-housing-a",
+    "title": "Veterans' housing rights",
+    "topic": "veterans-and-military"
+  },
+  "issues/veterans-and-military/veteran-and-servicemember-rights-in-housing.md": {
+    "url": "https://www.lawhelpny.org/issues/veterans-and-military/veteran-and-servicemember-rights-in-housing",
+    "title": "Veterans' housing rights",
+    "topic": "veterans-and-military"
+  },
+  "issues/veterans-and-military/veterans-education-and-tuition-benefits.md": {
+    "url": "https://www.lawhelpny.org/issues/veterans-and-military/veterans-education-and-tuition-benefits",
+    "title": "Veterans' education benefits",
+    "topic": "veterans-and-military"
+  },
+  "issues/veterans-and-military/veterans-employment-and-financial-rights.md": {
+    "url": "https://www.lawhelpny.org/issues/veterans-and-military/veterans-employment-and-financial-rights",
+    "title": "Veterans' employment issues",
+    "topic": "veterans-and-military"
+  },
+  "issues/veterans-and-military/veterans-health.md": {
+    "url": "https://www.lawhelpny.org/issues/veterans-and-military/veterans-health",
+    "title": "Veterans' health",
+    "topic": "veterans-and-military"
+  },
+  "issues/veterans-and-military/women-veterans.md": {
+    "url": "https://www.lawhelpny.org/issues/veterans-and-military/women-veterans",
+    "title": "Women veterans",
+    "topic": "veterans-and-military"
+  },
+  "issues/workers-rights.md": {
+    "url": "https://www.lawhelpny.org/issues/workers-rights",
+    "title": "Employment and Workers' Rights",
+    "topic": "workers-rights"
+  },
+  "issues/workers-rights/being-fired-lay-offs-and-quitting.md": {
+    "url": "https://www.lawhelpny.org/issues/workers-rights/being-fired-lay-offs-and-quitting",
+    "title": "Getting fired, laid off or quitting",
+    "topic": "workers-rights"
+  },
+  "issues/workers-rights/employment-and-criminal-records.md": {
+    "url": "https://www.lawhelpny.org/issues/workers-rights/employment-and-criminal-records",
+    "title": "Employment and criminal records",
+    "topic": "workers-rights"
+  },
+  "issues/workers-rights/immigrants-working-in-the-us-1.md": {
+    "url": "https://www.lawhelpny.org/issues/workers-rights/immigrants-working-in-the-us-1",
+    "title": "Immigrants working in the U.S.",
+    "topic": "workers-rights"
+  },
+  "issues/workers-rights/migrant-and-seasonal-farmworkers-1.md": {
+    "url": "https://www.lawhelpny.org/issues/workers-rights/migrant-and-seasonal-farmworkers-1",
+    "title": "Farmworkers",
+    "topic": "workers-rights"
+  },
+  "issues/workers-rights/nyc-earned-sick-time-act-paid-sick-leave-law.md": {
+    "url": "https://www.lawhelpny.org/issues/workers-rights/nyc-earned-sick-time-act-paid-sick-leave-law",
+    "title": "Paid sick leave",
+    "topic": "workers-rights"
+  },
+  "issues/workers-rights/other-rights-and-protections-for-workers.md": {
+    "url": "https://www.lawhelpny.org/issues/workers-rights/other-rights-and-protections-for-workers",
+    "title": "Other rights and protections",
+    "topic": "workers-rights"
+  },
+  "issues/workers-rights/paid-family-leave.md": {
+    "url": "https://www.lawhelpny.org/issues/workers-rights/paid-family-leave",
+    "title": "Paid family leave",
+    "topic": "workers-rights"
+  },
+  "issues/workers-rights/special-rules-rights-and-protections-for-cert.md": {
+    "url": "https://www.lawhelpny.org/issues/workers-rights/special-rules-rights-and-protections-for-cert",
+    "title": "Rules and protections by profession",
+    "topic": "workers-rights"
+  },
+  "issues/workers-rights/time-off-from-work.md": {
+    "url": "https://www.lawhelpny.org/issues/workers-rights/time-off-from-work",
+    "title": "Taking time off from work",
+    "topic": "workers-rights"
+  },
+  "issues/workers-rights/unemployment-benefits.md": {
+    "url": "https://www.lawhelpny.org/issues/workers-rights/unemployment-benefits",
+    "title": "Unemployment",
+    "topic": "workers-rights"
+  },
+  "issues/workers-rights/unions-and-the-right-to-organize.md": {
+    "url": "https://www.lawhelpny.org/issues/workers-rights/unions-and-the-right-to-organize",
+    "title": "Unions",
+    "topic": "workers-rights"
+  },
+  "issues/workers-rights/wages-hours-and-overtime.md": {
+    "url": "https://www.lawhelpny.org/issues/workers-rights/wages-hours-and-overtime",
+    "title": "Wages and hours",
+    "topic": "workers-rights"
+  },
+  "issues/workers-rights/workers-compensation-and-temporary-disability.md": {
+    "url": "https://www.lawhelpny.org/issues/workers-rights/workers-compensation-and-temporary-disability",
+    "title": "Workers comp and temporary disability",
+    "topic": "workers-rights"
+  },
+  "issues/workers-rights/workplace-safety-osha-and-whistleblowers.md": {
+    "url": "https://www.lawhelpny.org/issues/workers-rights/workplace-safety-osha-and-whistleblowers",
+    "title": "Workplace safety",
+    "topic": "workers-rights"
+  }
+}
