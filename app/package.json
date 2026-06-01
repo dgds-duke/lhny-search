@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "extract": "node scripts/extract.mjs",
+    "extract:orgs": "node scripts/extract-orgs.mjs",
     "ingest": "node scripts/ingest.mjs",
     "ingest:rest": "node scripts/ingest-rest.mjs",
     "verify": "node scripts/verify-rest.mjs",
