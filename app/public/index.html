@@ -140,6 +140,11 @@
       .org .where { color: var(--muted); font-size: 13px; margin: 3px 0 6px; }
       .org .phone { color: var(--purple); font-size: 14px; }
       .org .blurb { color: #41414b; font-size: 14px; margin: 6px 0 0; }
+      .org .links { margin: 8px 0 0; }
+      .org .links a { color: var(--purple); font-size: 13px; text-decoration: none; }
+      .org .links a:hover { text-decoration: underline; }
+      .dir-link { display: inline-block; margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--purple); text-decoration: none; }
+      .dir-link:hover { text-decoration: underline; }
     </style>
   </head>
   <body>
@@ -185,6 +190,7 @@
       const results = document.getElementById("results");
 
       let current = [];
+      let currentOrgs = [];
       let topicsLoaded = false;
       const NY_COUNTIES = ["Albany","Allegany","Bronx","Broome","Cattaraugus","Cayuga","Chautauqua","Chemung","Chenango","Clinton","Columbia","Cortland","Delaware","Dutchess","Erie","Essex","Franklin","Fulton","Genesee","Greene","Hamilton","Herkimer","Jefferson","Kings","Lewis","Livingston","Madison","Monroe","Montgomery","Nassau","New York","Niagara","Oneida","Onondaga","Ontario","Orange","Orleans","Oswego","Otsego","Putnam","Queens","Rensselaer","Richmond","Rockland","Saratoga","Schenectady","Schoharie","Schuyler","Seneca","St. Lawrence","Steuben","Suffolk","Sullivan","Tioga","Tompkins","Ulster","Warren","Washington","Wayne","Westchester","Wyoming","Yates"];
       const topicSel = document.getElementById("topicSel");
@@ -273,56 +279,68 @@
         try {
           const res = await fetch(`/api/orgs?topic=${encodeURIComponent(topic)}&county=${encodeURIComponent(county)}`);
           const data = await res.json();
-          renderOrgs(data.orgs || [], data.total || 0, county);
+          renderOrgs(data.orgs || [], data.total || 0, county, topic);
         } catch {
           orgsEl.innerHTML = '<p class="status">Could not load organizations.</p>';
         }
       }
 
-      function renderOrgs(items, total, county) {
+      function renderOrgs(items, total, county, topicId) {
+        currentOrgs = items;
         const orgsEl = document.getElementById("orgs");
-        if (!items.length) { orgsEl.innerHTML = '<p class="status">No matching organizations.</p>'; return; }
-        // With no county and more providers than shown, nudge the operator to narrow by location.
-        const nudge = !county && total > items.length
-          ? `<p class="status">${total} providers serve this topic — enter a county to find local ones.</p>`
+        const dirLink = topicId
+          ? `<a class="dir-link" href="https://www.lawhelpny.org/find-legal-help?topic=${encodeURIComponent(topicId)}" target="_blank" rel="noopener">See the full LawHelpNY directory for this topic →</a>`
           : "";
-        orgsEl.innerHTML = nudge + items
-          .map((o) => `
-            <div class="org">
+        if (!items.length) {
+          orgsEl.innerHTML = dirLink + '<p class="status">No matching organizations.</p>';
+          return;
+        }
+        // No county + a long list: nudge to narrow by location.
+        const nudge = !county && total > 3
+          ? `<p class="status">Showing all ${total} providers — enter a county to narrow to local ones.</p>`
+          : "";
+        const cards = items
+          .map((o, i) => `
+            <div class="org" data-idx="${i}">
               <a class="name" href="${safeHref(o.url)}" target="_blank" rel="noopener">${escapeHtml(o.name)}</a>
               <div class="where">${o.statewide ? "Statewide" : escapeHtml((o.counties || []).slice(0, 4).join(", "))}</div>
               ${o.phone ? `<div class="phone">${escapeHtml(o.phone)}</div>` : ""}
               ${o.blurb ? `<p class="blurb">${escapeHtml(o.blurb)}</p>` : ""}
+              <div class="links"><a href="${safeHref(o.url)}" target="_blank" rel="noopener">View on LawHelpNY ↗</a></div>
+              <div class="actions">
+                <button class="act" data-act="up" aria-pressed="false" aria-label="Mark helpful">👍 Helpful</button>
+                <button class="act" data-act="down" aria-pressed="false" aria-label="Mark not relevant">🚫 Not relevant</button>
+              </div>
             </div>`)
           .join("");
+        orgsEl.innerHTML = dirLink + nudge + cards;
       }
 
       topicSel.addEventListener("change", fetchOrgs);
       countyInput.addEventListener("change", fetchOrgs);
 
-      // Event delegation for the per-result feedback controls.
-      results.addEventListener("click", (e) => {
-        const btn = e.target.closest(".act");
-        if (!btn) return;
-        const card = btn.closest(".result");
-        const r = current[Number(card.dataset.idx)];
-        const act = btn.dataset.act;
-
-        if (act === "copy") {
-          copyLink(btn, r.url);
-          return;
-        }
-
-        // Helpful / Not relevant: mutually-exclusive toggle.
-        const up = card.querySelector('[data-act="up"]');
-        const down = card.querySelector('[data-act="down"]');
-        const target = act === "up" ? up : down;
-        const other = act === "up" ? down : up;
-        const pressed = target.getAttribute("aria-pressed") !== "true";
-        target.setAttribute("aria-pressed", String(pressed));
-        other.setAttribute("aria-pressed", "false");
-        recordFeedback(r, pressed ? (act === "up" ? "helpful" : "not_relevant") : "cleared");
-      });
+      // Per-card feedback controls, shared by issue results and org cards.
+      function attachFeedback(containerEl, cardSel, getItem) {
+        containerEl.addEventListener("click", (e) => {
+          const btn = e.target.closest(".act");
+          if (!btn) return;
+          const card = btn.closest(cardSel);
+          const item = getItem(Number(card.dataset.idx));
+          const act = btn.dataset.act;
+          if (act === "copy") { copyLink(btn, item.url); return; }
+          // Helpful / Not relevant: mutually-exclusive toggle.
+          const up = card.querySelector('[data-act="up"]');
+          const down = card.querySelector('[data-act="down"]');
+          const target = act === "up" ? up : down;
+          const other = act === "up" ? down : up;
+          const pressed = target.getAttribute("aria-pressed") !== "true";
+          target.setAttribute("aria-pressed", String(pressed));
+          other.setAttribute("aria-pressed", "false");
+          recordFeedback(item, pressed ? (act === "up" ? "helpful" : "not_relevant") : "cleared");
+        });
+      }
+      attachFeedback(results, ".result", (i) => current[i]);
+      attachFeedback(document.getElementById("orgs"), ".org", (i) => currentOrgs[i]);
 
       // Seam for wiring feedback to a backend later (e.g. POST /api/feedback).
       // For now it only records locally.

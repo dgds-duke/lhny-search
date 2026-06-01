@@ -48,12 +48,13 @@ describe("worker", () => {
     expect(r.status).toBe(404);
   });
 
-  it("GET /api/orgs returns an orgs array for a valid topic", async () => {
-    const r = await worker.fetch(req("/api/orgs?topic=9234&county=Brooklyn"), mockEnv());
+  it("GET /api/orgs returns ALL providers for a topic (no 3-cap) with a total", async () => {
+    const r = await worker.fetch(req("/api/orgs?topic=9234"), mockEnv());
     expect(r.status).toBe(200);
     const data = (await r.json()) as { orgs: unknown[]; total: number };
     expect(Array.isArray(data.orgs)).toBe(true);
     expect(typeof data.total).toBe("number");
+    expect(data.orgs.length).toBe(data.total); // no county => every provider returned
   });
   it("GET /api/orgs 400s without a topic", async () => {
     const r = await worker.fetch(req("/api/orgs"), mockEnv());

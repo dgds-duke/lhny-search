@@ -34,7 +34,7 @@ function apiOrgs(url: URL): Response {
   const topicId = topicRaw === null ? NaN : Number(topicRaw);
   if (!topicRaw || !Number.isInteger(topicId)) return json({ error: "topic is required" }, 400);
   const county = url.searchParams.get("county") ?? "";
-  const orgs = selectOrgs(directory, topicId, county);
+  const orgs = selectOrgs(directory, topicId, county, Infinity);
   const total = countTopicOrgs(directory, topicId);
   return json({ orgs, total });
 }

@@ -50,8 +50,8 @@ const server = createServer((req, res) => {
     const topicRaw = u.searchParams.get("topic");
     const topicId = topicRaw === null ? NaN : Number(topicRaw);
     if (!topicRaw || !Number.isInteger(topicId)) return send(res, 400, JSON.stringify({ error: "topic is required" }));
-    const orgs = selectOrgs(directory, topicId, u.searchParams.get("county") || "");
-    const total = directory.orgsByTopicId[String(topicId)]?.length ?? 0;
+    const orgs = selectOrgs(directory, topicId, u.searchParams.get("county") || "", Infinity);
+    const total = countTopicOrgs(directory, topicId);
     return send(res, 200, JSON.stringify({ orgs, total }));
   }
   send(res, 404, JSON.stringify({ error: "not found" }));
