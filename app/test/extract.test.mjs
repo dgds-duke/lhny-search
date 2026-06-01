@@ -43,4 +43,13 @@ describe("html extraction", () => {
   it("returns empty string when there is no content region", () => {
     expect(extractMainText("<html><body><p>hi</p></body></html>")).toBe("");
   });
+  it("strips the repeated .topic-issue-nav sidebar chrome", () => {
+    const html = `<main id="content">
+      <div class="topic-issue-nav">Disability and housing Emergency rent assistance Eviction</div>
+      <p>What is the NYC Rent Freeze Program?</p>
+    </main>`;
+    const text = extractMainText(html);
+    expect(text).toContain("Rent Freeze Program");
+    expect(text).not.toContain("Emergency rent assistance");
+  });
 });
