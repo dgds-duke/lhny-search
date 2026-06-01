@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "lhny-search",
+  "account_id": "c3b3bc26ff7899da2c5ad34db4d4a3fe",
   "main": "src/worker.ts",
   "compatibility_date": "2026-05-01",
   "assets": { "directory": "public" },
