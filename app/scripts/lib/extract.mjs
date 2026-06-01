@@ -5,7 +5,10 @@ export function relpathToKey(relpath) {
 }
 
 export function relpathToUrl(relpath) {
-  const noExt = relpath.replace(/\.html?$/i, "");
+  // Drop the .html and collapse the scraper's "__page-N" pagination encoding
+  // (originally a "?page=N" query string) back to the canonical topic URL, so
+  // links resolve on the live site and page-variants share one URL.
+  const noExt = relpath.replace(/\.html?$/i, "").replace(/__page-\d+$/i, "");
   return `https://www.lawhelpny.org/${noExt}`;
 }
 

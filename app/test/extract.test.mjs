@@ -10,6 +10,10 @@ describe("path helpers", () => {
     expect(relpathToUrl("issues/housing/eviction.html"))
       .toBe("https://www.lawhelpny.org/issues/housing/eviction");
   });
+  it("collapses the __page-N pagination encoding to the canonical topic URL", () => {
+    expect(relpathToUrl("issues/housing/eviction__page-2.html"))
+      .toBe("https://www.lawhelpny.org/issues/housing/eviction");
+  });
   it("derives topic from a leaf page", () => {
     expect(relpathToTopic("issues/housing/eviction.html")).toBe("housing");
   });

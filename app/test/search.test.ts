@@ -50,4 +50,27 @@ describe("handleSearch", () => {
     const out = await handleSearch("q", fakeSearch, {}, 5);
     expect(out[0].title).toBe("issues/housing/eviction.md");
   });
+
+  it("collapses paginated variants that share a canonical URL, keeping the best", async () => {
+    const m: Manifest = {
+      "issues/housing/eviction.md": { url: "https://www.lawhelpny.org/issues/housing/eviction", title: "Eviction", topic: "housing" },
+      "issues/housing/eviction__page-1.md": { url: "https://www.lawhelpny.org/issues/housing/eviction", title: "Eviction", topic: "housing" },
+      "issues/housing/repairs.md": { url: "https://www.lawhelpny.org/issues/housing/repairs", title: "Repairs", topic: "housing" },
+    };
+    const s = async (): Promise<SearchResponse> => ({
+      success: true,
+      result: {
+        chunks: [
+          { id: "1", score: 0.9, text: "eviction a", item: { key: "issues/housing/eviction.md" } },
+          { id: "2", score: 0.8, text: "eviction b", item: { key: "issues/housing/eviction__page-1.md" } },
+          { id: "3", score: 0.7, text: "repairs", item: { key: "issues/housing/repairs.md" } },
+        ],
+      },
+    });
+    const out = await handleSearch("eviction", s, m, 5);
+    expect(out.map((r) => r.url)).toEqual([
+      "https://www.lawhelpny.org/issues/housing/eviction",
+      "https://www.lawhelpny.org/issues/housing/repairs",
+    ]);
+  });
 });

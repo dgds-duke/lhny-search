@@ -61,16 +61,25 @@ for (const q of queries) {
   try {
     const data = await search(q);
     const chunks = data?.result?.chunks ?? [];
-    const pages = rankPages(chunks).slice(0, 5);
+    // dedup by canonical URL (mirrors handleSearch), fall back to key when unknown
+    const pages = [];
+    const seen = new Set();
+    for (const p of rankPages(chunks)) {
+      if (pages.length >= 5) break;
+      const meta = manifest[p.key];
+      const dedupKey = meta?.url ?? p.key;
+      if (seen.has(dedupKey)) continue;
+      seen.add(dedupKey);
+      pages.push({ ...p, meta });
+    }
     if (pages.length === 0) {
       console.log("  (no results — index may still be empty/indexing)");
       continue;
     }
     for (const [i, p] of pages.entries()) {
-      const meta = manifest[p.key];
-      const title = meta?.title ?? p.key;
-      const url = meta?.url ?? "(unknown url)";
-      console.log(`  ${i + 1}. [${p.score.toFixed(3)}] ${title}  (${meta?.topic ?? "?"})`);
+      const title = p.meta?.title ?? p.key;
+      const url = p.meta?.url ?? "(unknown url)";
+      console.log(`  ${i + 1}. [${p.score.toFixed(3)}] ${title}  (${p.meta?.topic ?? "?"})`);
       console.log(`     ${url}`);
     }
   } catch (e) {
