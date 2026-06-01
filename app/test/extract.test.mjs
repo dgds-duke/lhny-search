@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { relpathToKey, relpathToUrl, relpathToTopic } from "../scripts/lib/extract.mjs";
+import { extractTitle, extractMainText } from "../scripts/lib/extract.mjs";
 
 describe("path helpers", () => {
   it("maps an .html relpath to a .md key", () => {
@@ -14,5 +15,32 @@ describe("path helpers", () => {
   });
   it("derives topic from a category page", () => {
     expect(relpathToTopic("issues/housing.html")).toBe("housing");
+  });
+});
+
+const SAMPLE = `<!doctype html><html><head>
+  <title>Disability and housing | LawHelpNY</title></head><body>
+  <nav>All Topics Housing Immigration</nav>
+  <main id="content" role="main">
+    <script>var x=1;</script>
+    <h1>Disability and housing</h1>
+    <p>Requesting reasonable accommodations in housing.</p>
+    <a href="/r/1">Read More</a>
+  </main>
+  <footer>Donate</footer></body></html>`;
+
+describe("html extraction", () => {
+  it("strips the ' | LawHelpNY' suffix from the title", () => {
+    expect(extractTitle(SAMPLE)).toBe("Disability and housing");
+  });
+  it("extracts only #content text, dropping nav/footer/script", () => {
+    const text = extractMainText(SAMPLE);
+    expect(text).toContain("reasonable accommodations");
+    expect(text).not.toContain("All Topics");
+    expect(text).not.toContain("Donate");
+    expect(text).not.toContain("var x");
+  });
+  it("returns empty string when there is no content region", () => {
+    expect(extractMainText("<html><body><p>hi</p></body></html>")).toBe("");
   });
 });
