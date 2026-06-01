@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LawHelpNY — Operator Search</title>
+    <style>
+      :root { --bg:#f6f7f9; --card:#fff; --ink:#1a2230; --muted:#5b6677; --accent:#1b5e9b; --line:#e4e8ee; }
+      * { box-sizing: border-box; }
+      body { margin:0; font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+      .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+      h1 { font-size:20px; margin:0 0 4px; }
+      p.sub { margin:0 0 20px; color:var(--muted); }
+      form { display:flex; gap:8px; }
+      input { flex:1; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font-size:16px; }
+      button { padding:12px 18px; border:0; border-radius:10px; background:var(--accent); color:#fff; font-size:16px; cursor:pointer; }
+      button:disabled { opacity:.6; cursor:default; }
+      .status { margin:16px 2px; color:var(--muted); min-height:20px; }
+      .result { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:12px 0; }
+      .result a { color:var(--accent); font-weight:600; text-decoration:none; font-size:17px; }
+      .result a:hover { text-decoration:underline; }
+      .meta { display:flex; gap:10px; align-items:center; margin:4px 0 8px; color:var(--muted); font-size:13px; }
+      .tag { background:#eef3f9; color:var(--accent); padding:2px 8px; border-radius:999px; }
+      .snippet { margin:0; color:#33404f; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>LawHelpNY — Operator Search</h1>
+      <p class="sub">Paste a caller's question to find the most relevant LawHelpNY topic pages.</p>
+      <form id="f">
+        <input id="q" name="q" placeholder="e.g. my landlord is trying to evict me" autocomplete="off" autofocus />
+        <button id="go" type="submit">Search</button>
+      </form>
+      <div class="status" id="status"></div>
+      <div id="results"></div>
+    </div>
+    <script>
+      const f = document.getElementById("f");
+      const q = document.getElementById("q");
+      const go = document.getElementById("go");
+      const statusEl = document.getElementById("status");
+      const results = document.getElementById("results");
+
+      f.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const query = q.value.trim();
+        if (!query) return;
+        go.disabled = true;
+        statusEl.textContent = "Searching…";
+        results.innerHTML = "";
+        try {
+          const res = await fetch("/api/search", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ query }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "search failed");
+          render(data.results || []);
+        } catch (err) {
+          statusEl.textContent = "Error: " + err.message;
+        } finally {
+          go.disabled = false;
+        }
+      });
+
+      function render(items) {
+        if (!items.length) {
+          statusEl.textContent = "No matching pages found.";
+          return;
+        }
+        statusEl.textContent = `Top ${items.length} result${items.length > 1 ? "s" : ""}:`;
+        results.innerHTML = items
+          .map(
+            (r) => `
+            <div class="result">
+              <a href="${r.url}" target="_blank" rel="noopener">${escapeHtml(r.title)}</a>
+              <div class="meta">
+                ${r.topic ? `<span class="tag">${escapeHtml(r.topic)}</span>` : ""}
+                <span>relevance ${r.score.toFixed(3)}</span>
+              </div>
+              <p class="snippet">${escapeHtml(r.snippet)}</p>
+            </div>`,
+          )
+          .join("");
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (c) =>
+          ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        );
+      }
+    </script>
+  </body>
+</html>
