@@ -125,6 +125,20 @@
       .act:hover { border-color: var(--purple-light); color: var(--ink); }
       .act[aria-pressed="true"] { background: var(--lavender); border-color: var(--purple-light); color: var(--purple); }
       .act.copy { margin-left: auto; }
+
+      .columns { display: grid; grid-template-columns: 1fr; gap: 20px; }
+      @media (min-width: 780px) { .columns { grid-template-columns: 1.4fr 1fr; align-items: start; } }
+      .col h2 { font-size: 14px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; margin: 4px 2px 10px; }
+      .org-controls { display: flex; gap: 8px; margin-bottom: 10px; }
+      .org-controls select, .org-controls input { padding: 9px 10px; border: 1px solid var(--line); border-radius: var(--radius); font: inherit; }
+      .org-controls select { flex: 1; }
+      .org-controls input { width: 40%; }
+      .org { background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.5); padding: 14px 16px; margin: 10px 0; box-shadow: 0 1px 2px rgba(22,10,48,.04); }
+      .org a.name { color: var(--ink); font-weight: 500; text-decoration: none; }
+      .org a.name:hover { color: var(--purple); text-decoration: underline; }
+      .org .where { color: var(--muted); font-size: 13px; margin: 3px 0 6px; }
+      .org .phone { color: var(--purple); font-size: 14px; }
+      .org .blurb { color: #41414b; font-size: 14px; margin: 6px 0 0; }
     </style>
   </head>
   <body>
@@ -145,7 +159,21 @@
         </form>
       </section>
       <div class="status" id="status"></div>
-      <div id="results"></div>
+      <div class="columns">
+        <div class="col">
+          <h2 id="issuesHead" hidden>Legal topics</h2>
+          <div id="results"></div>
+        </div>
+        <div class="col">
+          <h2 id="orgsHead" hidden>Organizations that can help</h2>
+          <div class="org-controls" id="orgControls" hidden>
+            <select id="topicSel" aria-label="Topic"></select>
+            <input id="countyInput" list="counties" placeholder="County (optional)" aria-label="County" autocomplete="off" />
+            <datalist id="counties"></datalist>
+          </div>
+          <div id="orgs"></div>
+        </div>
+      </div>
     </main>
 
     <script>
@@ -156,6 +184,10 @@
       const results = document.getElementById("results");
 
       let current = [];
+      let topicsLoaded = false;
+      const NY_COUNTIES = ["Albany","Allegany","Bronx","Broome","Cattaraugus","Cayuga","Chautauqua","Chemung","Chenango","Clinton","Columbia","Cortland","Delaware","Dutchess","Erie","Essex","Franklin","Fulton","Genesee","Greene","Hamilton","Herkimer","Jefferson","Kings","Lewis","Livingston","Madison","Monroe","Montgomery","Nassau","New York","Niagara","Oneida","Onondaga","Ontario","Orange","Orleans","Oswego","Otsego","Putnam","Queens","Rensselaer","Richmond","Rockland","Saratoga","Schenectady","Schoharie","Schuyler","Seneca","St. Lawrence","Steuben","Suffolk","Sullivan","Tioga","Tompkins","Ulster","Warren","Washington","Wayne","Westchester","Wyoming","Yates"];
+      const topicSel = document.getElementById("topicSel");
+      const countyInput = document.getElementById("countyInput");
 
       f.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -173,6 +205,7 @@
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || "search failed");
           render(data.results || []);
+          setupOrgs(data.topics || [], data.inferredTopicId);
         } catch (err) {
           statusEl.textContent = "Error: " + err.message;
         } finally {
@@ -206,7 +239,60 @@
             </div>`,
           )
           .join("");
+        document.getElementById("issuesHead").hidden = items.length === 0;
       }
+
+      function populateTopics(topics, selectedId) {
+        if (!topicsLoaded) {
+          topicSel.innerHTML = topics
+            .map((t) => `<option value="${t.id}">${escapeHtml(t.name)}</option>`)
+            .join("");
+          document.getElementById("counties").innerHTML = NY_COUNTIES
+            .map((c) => `<option value="${escapeHtml(c)}"></option>`)
+            .join("");
+          topicsLoaded = true;
+        }
+        if (selectedId != null) topicSel.value = String(selectedId);
+      }
+
+      function setupOrgs(topics, inferredTopicId) {
+        const show = topics.length > 0;
+        document.getElementById("orgsHead").hidden = !show;
+        document.getElementById("orgControls").hidden = !show;
+        if (!show) { document.getElementById("orgs").innerHTML = ""; return; }
+        populateTopics(topics, inferredTopicId);
+        fetchOrgs();
+      }
+
+      async function fetchOrgs() {
+        const topic = topicSel.value;
+        const orgsEl = document.getElementById("orgs");
+        if (!topic) { orgsEl.innerHTML = '<p class="status">Pick a topic to see organizations.</p>'; return; }
+        try {
+          const res = await fetch(`/api/orgs?topic=${encodeURIComponent(topic)}&county=${encodeURIComponent(countyInput.value.trim())}`);
+          const data = await res.json();
+          renderOrgs(data.orgs || []);
+        } catch {
+          orgsEl.innerHTML = '<p class="status">Could not load organizations.</p>';
+        }
+      }
+
+      function renderOrgs(items) {
+        const orgsEl = document.getElementById("orgs");
+        if (!items.length) { orgsEl.innerHTML = '<p class="status">No matching organizations.</p>'; return; }
+        orgsEl.innerHTML = items
+          .map((o) => `
+            <div class="org">
+              <a class="name" href="${safeHref(o.url)}" target="_blank" rel="noopener">${escapeHtml(o.name)}</a>
+              <div class="where">${o.statewide ? "Statewide" : escapeHtml((o.counties || []).slice(0, 4).join(", "))}</div>
+              ${o.phone ? `<div class="phone">${escapeHtml(o.phone)}</div>` : ""}
+              ${o.blurb ? `<p class="blurb">${escapeHtml(o.blurb)}</p>` : ""}
+            </div>`)
+          .join("");
+      }
+
+      topicSel.addEventListener("change", fetchOrgs);
+      countyInput.addEventListener("change", fetchOrgs);
 
       // Event delegation for the per-result feedback controls.
       results.addEventListener("click", (e) => {
