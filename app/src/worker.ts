@@ -1,6 +1,8 @@
 import type { Env } from "./lib/types";
 import { handleSearch } from "./lib/search";
 import manifest from "../manifest.json";
+import directory from "../orgs-directory.json";
+import { selectOrgs, inferTopic } from "./lib/orgs-select.mjs";
 
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -21,10 +23,19 @@ async function apiSearch(request: Request, env: Env): Promise<Response> {
   if (query.length > 1000) return json({ error: "query too long" }, 400);
   try {
     const results = await handleSearch(query, (opts) => env.SEARCH.search(opts), manifest);
-    return json({ results });
+    return json({ results, topics: directory.topics, inferredTopicId: inferTopic(results, directory) });
   } catch (e) {
     return json({ error: "search failed", detail: String((e as Error)?.message ?? e) }, 502);
   }
+}
+
+function apiOrgs(url: URL): Response {
+  const topicRaw = url.searchParams.get("topic");
+  const topicId = topicRaw === null ? NaN : Number(topicRaw);
+  if (!topicRaw || !Number.isInteger(topicId)) return json({ error: "topic is required" }, 400);
+  const county = url.searchParams.get("county") ?? "";
+  const orgs = selectOrgs(directory, topicId, county);
+  return json({ orgs });
 }
 
 async function adminIngest(request: Request, env: Env): Promise<Response> {
@@ -59,6 +70,7 @@ export default {
     if (request.method === "POST" && pathname === "/api/search") return apiSearch(request, env);
     if (request.method === "POST" && pathname === "/admin/ingest") return adminIngest(request, env);
     if (request.method === "GET" && pathname === "/admin/stats") return adminStats(env);
+    if (request.method === "GET" && pathname === "/api/orgs") return apiOrgs(new URL(request.url));
     return json({ error: "not found" }, 404);
   },
 };

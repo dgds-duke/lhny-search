@@ -47,4 +47,21 @@ describe("worker", () => {
     const r = await worker.fetch(req("/nope"), mockEnv());
     expect(r.status).toBe(404);
   });
+
+  it("GET /api/orgs returns an orgs array for a valid topic", async () => {
+    const r = await worker.fetch(req("/api/orgs?topic=9234&county=Brooklyn"), mockEnv());
+    expect(r.status).toBe(200);
+    const data = (await r.json()) as { orgs: unknown[] };
+    expect(Array.isArray(data.orgs)).toBe(true);
+  });
+  it("GET /api/orgs 400s without a topic", async () => {
+    const r = await worker.fetch(req("/api/orgs"), mockEnv());
+    expect(r.status).toBe(400);
+  });
+  it("/api/search response includes topics + inferredTopicId fields", async () => {
+    const r = await post("/api/search", { query: "eviction" }, mockEnv());
+    const data = (await r.json()) as { topics: unknown[]; inferredTopicId: unknown };
+    expect(Array.isArray(data.topics)).toBe(true);
+    expect("inferredTopicId" in data).toBe(true);
+  });
 });
