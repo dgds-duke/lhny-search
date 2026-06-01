@@ -9,6 +9,7 @@ app/clean/
 
 # Local-only dev secrets (never deployed)
 app/.dev.vars
+app/.cf.env
 
 # Logs
 *.log
