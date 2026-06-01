@@ -5,6 +5,9 @@
   "scripts": {
     "extract": "node scripts/extract.mjs",
     "ingest": "node scripts/ingest.mjs",
+    "ingest:rest": "node scripts/ingest-rest.mjs",
+    "verify": "node scripts/verify-rest.mjs",
+    "serve": "node scripts/serve-local.mjs",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "test": "vitest run"

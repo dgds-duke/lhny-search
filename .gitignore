@@ -16,3 +16,7 @@ app/.cf.env
 
 # Python
 __pycache__/
+
+# Test artifacts
+.playwright-mcp/
+lhny-ui-results.png
