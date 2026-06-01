@@ -51,8 +51,9 @@ describe("worker", () => {
   it("GET /api/orgs returns an orgs array for a valid topic", async () => {
     const r = await worker.fetch(req("/api/orgs?topic=9234&county=Brooklyn"), mockEnv());
     expect(r.status).toBe(200);
-    const data = (await r.json()) as { orgs: unknown[] };
+    const data = (await r.json()) as { orgs: unknown[]; total: number };
     expect(Array.isArray(data.orgs)).toBe(true);
+    expect(typeof data.total).toBe("number");
   });
   it("GET /api/orgs 400s without a topic", async () => {
     const r = await worker.fetch(req("/api/orgs"), mockEnv());

@@ -2,7 +2,7 @@ import type { Env } from "./lib/types";
 import { handleSearch } from "./lib/search";
 import manifest from "../manifest.json";
 import directory from "../orgs-directory.json";
-import { selectOrgs, inferTopic } from "./lib/orgs-select.mjs";
+import { selectOrgs, inferTopic, countTopicOrgs } from "./lib/orgs-select.mjs";
 
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -35,7 +35,8 @@ function apiOrgs(url: URL): Response {
   if (!topicRaw || !Number.isInteger(topicId)) return json({ error: "topic is required" }, 400);
   const county = url.searchParams.get("county") ?? "";
   const orgs = selectOrgs(directory, topicId, county);
-  return json({ orgs });
+  const total = countTopicOrgs(directory, topicId);
+  return json({ orgs, total });
 }
 
 async function adminIngest(request: Request, env: Env): Promise<Response> {

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { loadCfCreds } from "./lib/cf.mjs";
 import { searchPages } from "./lib/search-rest.mjs";
-import { selectOrgs, inferTopic } from "../src/lib/orgs-select.mjs";
+import { selectOrgs, inferTopic, countTopicOrgs } from "../src/lib/orgs-select.mjs";
 
 // Localhost preview of the operator UI WITHOUT Cloudflare Workers. Serves the
 // same public/index.html and answers POST /api/search by calling the AI Search
@@ -50,7 +50,9 @@ const server = createServer((req, res) => {
     const topicRaw = u.searchParams.get("topic");
     const topicId = topicRaw === null ? NaN : Number(topicRaw);
     if (!topicRaw || !Number.isInteger(topicId)) return send(res, 400, JSON.stringify({ error: "topic is required" }));
-    return send(res, 200, JSON.stringify({ orgs: selectOrgs(directory, topicId, u.searchParams.get("county") || "") }));
+    const orgs = selectOrgs(directory, topicId, u.searchParams.get("county") || "");
+    const total = directory.orgsByTopicId[String(topicId)]?.length ?? 0;
+    return send(res, 200, JSON.stringify({ orgs, total }));
   }
   send(res, 404, JSON.stringify({ error: "not found" }));
 });

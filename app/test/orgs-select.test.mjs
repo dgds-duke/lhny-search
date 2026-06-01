@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { resolveCounty, inferTopic, selectOrgs } from "../src/lib/orgs-select.mjs";
+import { resolveCounty, inferTopic, selectOrgs, countTopicOrgs } from "../src/lib/orgs-select.mjs";
 
 const dir = {
   issueUrlToTopicId: { "https://www.lawhelpny.org/issues/housing/eviction": 9234 },
@@ -53,11 +53,12 @@ describe("selectOrgs", () => {
     const out = selectOrgs(dir, 9234, "Albany").map((o) => o.name);
     expect(out).toEqual(["B"]);
   });
-  it("no county: all topic orgs in directory order", () => {
-    expect(selectOrgs(dir, 9234, "", 10).map((o) => o.name)).toEqual(["A", "B", "C", "D"]);
+  it("no county: statewide orgs first, then the rest in directory order", () => {
+    // B is the only statewide org, so it leads despite being 2nd alphabetically
+    expect(selectOrgs(dir, 9234, "", 10).map((o) => o.name)).toEqual(["B", "A", "C", "D"]);
   });
   it("accepts a numeric or string topic id", () => {
-    expect(selectOrgs(dir, "9234", "", 1).map((o) => o.name)).toEqual(["A"]);
+    expect(selectOrgs(dir, "9234", "Brooklyn", 1).map((o) => o.name)).toEqual(["A"]);
   });
   it("does not crash when an org record is missing its counties field", () => {
     const d2 = {
@@ -69,5 +70,14 @@ describe("selectOrgs", () => {
       },
     };
     expect(selectOrgs(d2, 1, "Brooklyn").map((o) => o.name)).toEqual(["Y", "X"]);
+  });
+});
+
+describe("countTopicOrgs", () => {
+  it("counts all providers for a topic, 0 for unknown/empty", () => {
+    expect(countTopicOrgs(dir, 9234)).toBe(4);
+    expect(countTopicOrgs(dir, "9234")).toBe(4);
+    expect(countTopicOrgs(dir, 999)).toBe(0);
+    expect(countTopicOrgs(dir, null)).toBe(0);
   });
 });

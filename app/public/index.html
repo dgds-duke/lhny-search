@@ -26,6 +26,7 @@
         --font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       }
       * { box-sizing: border-box; }
+      [hidden] { display: none !important; } /* ensure the attribute wins over display:flex etc. */
       html, body { margin: 0; }
       body {
         font-family: var(--font);
@@ -268,19 +269,24 @@
         const topic = topicSel.value;
         const orgsEl = document.getElementById("orgs");
         if (!topic) { orgsEl.innerHTML = '<p class="status">Pick a topic to see organizations.</p>'; return; }
+        const county = countyInput.value.trim();
         try {
-          const res = await fetch(`/api/orgs?topic=${encodeURIComponent(topic)}&county=${encodeURIComponent(countyInput.value.trim())}`);
+          const res = await fetch(`/api/orgs?topic=${encodeURIComponent(topic)}&county=${encodeURIComponent(county)}`);
           const data = await res.json();
-          renderOrgs(data.orgs || []);
+          renderOrgs(data.orgs || [], data.total || 0, county);
         } catch {
           orgsEl.innerHTML = '<p class="status">Could not load organizations.</p>';
         }
       }
 
-      function renderOrgs(items) {
+      function renderOrgs(items, total, county) {
         const orgsEl = document.getElementById("orgs");
         if (!items.length) { orgsEl.innerHTML = '<p class="status">No matching organizations.</p>'; return; }
-        orgsEl.innerHTML = items
+        // With no county and more providers than shown, nudge the operator to narrow by location.
+        const nudge = !county && total > items.length
+          ? `<p class="status">${total} providers serve this topic — enter a county to find local ones.</p>`
+          : "";
+        orgsEl.innerHTML = nudge + items
           .map((o) => `
             <div class="org">
               <a class="name" href="${safeHref(o.url)}" target="_blank" rel="noopener">${escapeHtml(o.name)}</a>

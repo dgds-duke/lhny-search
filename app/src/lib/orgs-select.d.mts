@@ -23,3 +23,7 @@ export function selectOrgs(
   county: string | null | undefined,
   limit?: number,
 ): OrgRecord[];
+export function countTopicOrgs(
+  directory: OrgsDirectory,
+  topicId: number | string | null,
+): number;
