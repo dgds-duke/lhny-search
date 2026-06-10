@@ -7,7 +7,11 @@ export interface Chunk {
   scoring_details?: Record<string, unknown>;
 }
 
+// The Workers binding returns {search_query, chunks} at the top level;
+// the REST API wraps the same payload in {success, result: {...}}.
 export interface SearchResponse {
+  chunks?: Chunk[];
+  search_query?: string;
   result?: { chunks?: Chunk[]; search_query?: string };
   success?: boolean;
 }

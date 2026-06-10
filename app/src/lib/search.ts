@@ -21,7 +21,9 @@ export async function handleSearch(
     query,
     ai_search_options: { retrieval: { max_num_results: MAX_CHUNKS } },
   });
-  const chunks: Chunk[] = resp?.result?.chunks ?? [];
+  // Binding responses put chunks at the top level; REST responses nest them
+  // under result. Accept both so this lib works against either transport.
+  const chunks: Chunk[] = resp?.chunks ?? resp?.result?.chunks ?? [];
 
   // rankPages dedups by item.key; collapse further by canonical URL so paginated
   // variants of one topic (issues/x, issues/x__page-0, ...) -> a single result.
