@@ -14,6 +14,9 @@ app/.cf.env
 # Logs
 *.log
 
+# Scraped corpus (4,456 pages from lawhelpny.org; regenerate via scrape_lawhelpny.py)
+pages/
+
 # Python
 __pycache__/
 
