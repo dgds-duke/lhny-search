@@ -17,6 +17,9 @@ app/.cf.env
 # Scraped corpus (4,456 pages from lawhelpny.org; regenerate via scrape_lawhelpny.py)
 pages/
 
+# Local notes on Cloudflare AI Search docs
+ai-search-docs.md
+
 # Python
 __pycache__/
 
